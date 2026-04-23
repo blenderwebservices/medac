@@ -1,58 +1,56 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Medac - Plataforma de Estética Avanzada con IA
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Medac es una aplicación web de vanguardia diseñada para la gestión de clínicas de cirugía estética de élite, integrando inteligencia artificial nativa para mejorar la experiencia del paciente y la eficiencia administrativa.
 
-## About Laravel
+## 🚀 Sobre la Aplicación
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Esta aplicación combina un frontend altamente visual y moderno con un backend robusto para la gestión de recursos. Su propósito es servir como puente entre la tecnología médica de punta y los pacientes que buscan resultados excepcionales en Tijuana.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Características Principales
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+-   **Backend Administrativo**: Panel de control profesional construido con **FilamentPHP v4** para la gestión de usuarios y agentes de IA.
+-   **Gestión de Agentes de IA**: CRUD completo para configurar múltiples agentes, permitiendo definir nombres, modelos (Gemini 1.5 Pro/Flash) y prompts de sistema específicos.
+-   **Evaluador de IA (Frontend)**: Herramienta interactiva en la landing page que utiliza lógica predictiva para recomendar procedimientos quirúrgicos basados en el perfil del usuario.
+-   **Chatbot Inteligente**: Asistente virtual para resolver dudas frecuentes y guiar a los pacientes.
+-   **Arquitectura de Enlaces**: Integración bidireccional perfecta entre la zona pública y el área de administración.
 
-## Learning Laravel
+## 🛠️ Arquitectura Técnica
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+La plataforma sigue una arquitectura moderna basada en el ecosistema **Laravel 13**.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+-   **Framework**: [Laravel 13.x](https://laravel.com) (Released 2026).
+-   **PHP**: 8.4+ (Laravel Herd).
+-   **Admin Panel**: [FilamentPHP v4](https://filamentphp.com).
+-   **Base de Datos**: SQLite (almacenamiento local optimizado).
+-   **IA SDK**: SDK Nativo de Laravel 13 (Provider-agnostic).
+-   **Frontend**: Blade + TailwindCSS con diseño Neumórfico/Glassmorphism.
+-   **IA Provider**: Configurado inicialmente para **Google Gemini**.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 📁 Estructura del Proyecto
 
-## Agentic Development
+-   `app/Filament/Resources`: Definiciones de los recursos administrativos (Users, AiAgents).
+-   `app/Models`: Modelos Eloquent para la persistencia de datos.
+-   `resources/views/welcome.blade.php`: Landing page principal unificada.
+-   `database/migrations`: Definición del esquema de la base de datos para agentes y usuarios.
+-   `.env`: Configuración del SDK de IA y entorno global.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## ⚙️ Instalación y Configuración
 
-```bash
-composer require laravel/boost --dev
+1.  Clonar el repositorio.
+2.  Ejecutar `composer install`.
+3.  Configurar las variables de entorno en `.env`:
+    ```env
+    GEMINI_API_KEY=tu_api_key
+    GEMINI_MODEL=gemini-1.5-flash
+    ```
+4.  Ejecutar migraciones: `php artisan migrate`.
+5.  Iniciar el servidor: `php artisan serve`.
 
-php artisan boost:install
-```
+## 🔒 Seguridad y Acceso
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+El backend está protegido por el sistema de autenticación nativo de Filament.
+-   **Ruta Admin**: `/admin`
+-   **Default Admin**: `admin@admin.com` / `password`
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+&copy; 2026 Medac - Tecnología al servicio de la belleza.
